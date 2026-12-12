@@ -1,0 +1,90 @@
+body {
+  font-family: sans-serif;
+  margin: 2rem;
+}
+
+h1 {
+  padding-bottom: 8px;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+label {
+  display: inline-block;
+  margin: 0 12px 8px 0;
+}
+
+input,
+select,
+button {
+  padding: 6px;
+}
+
+table {
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th,
+td {
+  border: 1px solid #999;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+th {
+  background: #eee;
+}
+
+td {
+  white-space: nowrap;
+}
+
+/* Product names can be long */
+td:nth-child(2) {
+  white-space: normal;
+}
+
+td input {
+  width: 45px;
+}
+
+td button {
+  margin-left: 4px;
+}
+
+/* Stays visible when we scroll down the table */
+#message {
+  position: sticky;
+  top: 0;
+  padding: 8px 0;
+  background: white;
+  font-weight: bold;
+  min-height: 1.2em;
+}
+
+#searchInput {
+  width: 180px;
+}
+
+/* Product status */
+.in-stock {
+  color: green;
+}
+
+.low-stock,
+.expiring-soon {
+  color: #b35900;
+}
+
+.out-of-stock,
+.expired {
+  color: red;
+}
+
+footer {
+  border-top: 1px solid #999;
+  color: #555;
+}
