@@ -1,0 +1,221 @@
+:root {
+  --hue: 210; /* Set again in ui.js with the value from my Student ID */
+
+  --bg-page: hsl(var(--hue) 30% 97%);
+  --bg-surface: #ffffff;
+  --bg-subtle: hsl(var(--hue) 30% 95%);
+  --bg-header: hsl(var(--hue) 45% 16%);
+
+  --text: hsl(var(--hue) 30% 15%);
+  --text-muted: hsl(var(--hue) 12% 42%);
+  --text-on-dark: #ffffff;
+
+  --accent: hsl(var(--hue) 75% 40%);
+  --accent-hover: hsl(var(--hue) 75% 30%);
+  --accent-soft: hsl(var(--hue) 75% 94%);
+  --border: hsl(var(--hue) 20% 87%);
+
+  --good: #1f7a4a;
+  --good-bg: #e2f4ea;
+  --warning: #8f5a00;
+  --warning-bg: #fdf1d6;
+  --bad: #b8352b;
+  --bad-bg: #fbe4e1;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-lg: 1.125rem;
+  --fs-2xl: 1.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(15 30 50 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(15 30 50 / 0.2);
+  --transition: 150ms ease;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  line-height: 1.2;
+}
+
+input,
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Shared pieces */
+.container {
+  width: min(100% - 2rem, 1120px);
+  margin-inline: auto;
+}
+
+.card {
+  padding: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--ghost,
+.btn--danger {
+  background: var(--bg-surface);
+  border-color: var(--border);
+}
+
+.btn--ghost:hover {
+  background: var(--bg-subtle);
+}
+
+.btn--danger {
+  color: var(--bad);
+}
+
+.btn--danger:hover {
+  background: var(--bad-bg);
+}
+
+.btn--sm {
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+/* Form fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Product status */
+.badge {
+  padding: 0.15rem var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.badge--in-stock {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.badge--low-stock,
+.badge--expiring-soon {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge--out-of-stock,
+.badge--expired {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+/* Messages */
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.alert--success {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.alert--error {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.alert--loading {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}

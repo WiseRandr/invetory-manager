@@ -15,14 +15,29 @@ The app uses JavaScript modules, so it must be opened with a local server.
 
 An internet connection is needed to import products and change the currency. No API key is needed.
 
-## Files
+## Pages
 
-| File          | Content                                           |
-| ------------- | ------------------------------------------------- |
-| `index.html`  | Page structure                                    |
-| `style.css`   | Styles                                            |
-| `products.js` | `Product`, `PerishableProduct` and `Inventory`    |
-| `app.js`      | Events, rendering, API calls and saved data       |
+| Page         | Content                                                    |
+| ------------ | ---------------------------------------------------------- |
+| `index.html` | Inventory, with popups to add a product or import products |
+| `sales.html` | Sales history                                              |
+
+## Project structure
+
+```
+index.html, sales.html
+css/
+  theme.css     variables and shared pieces (buttons, fields, badges, messages)
+  main.css      header, footer, tables and popups
+js/
+  classes/      Product, PerishableProduct, Inventory and createProduct
+  config.js     values from my Student ID
+  api.js        API calls
+  storage.js    saved data (localStorage)
+  ui.js         functions shared by both pages
+  home.js       inventory page
+  sales.js      sales history page
+```
 
 ## APIs
 
