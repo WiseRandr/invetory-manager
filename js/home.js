@@ -34,7 +34,18 @@ const importSelect = document.getElementById("importSelect");
 const importMessage = document.getElementById("importMessage");
 const importSubmitBtn = document.getElementById("importSubmitBtn");
 
+const stockForm = document.getElementById("stockForm");
+const removeBtn = document.getElementById("removeBtn");
+const amountInput = document.getElementById("amountInput");
+const stockToggle = document.getElementById("stockToggle");
+const productTitle = document.getElementById("productTitle");
+const stockMessage = document.getElementById("stockMessage");
+const productDialog = document.getElementById("productDialog");
+const stockSubmitBtn = document.getElementById("stockSubmitBtn");
+const productDetails = document.getElementById("productDetails");
+
 const inventory = new Inventory();
+let selectedProduct = null; // Product opened in the popup
 let currency = "CAD"; // Prices are always saved in CAD
 let rate = 1;
 let messageTimer = null;
@@ -72,31 +83,21 @@ function renderSummary() {
   totalAttention.textContent = attentionCount;
 }
 
-function createActionButton(text, action, className) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = text;
-  button.className = `btn btn--sm ${className}`;
-  button.dataset.action = action;
-  return button;
+function createStatusBadge(product) {
+  const status = product.getStatus(lowStockLimit);
+  const badge = document.createElement("span");
+  badge.textContent = status;
+  badge.className = `badge badge--${status.toLowerCase().replaceAll(" ", "-")}`; // "Low Stock" -> "badge--low-stock"
+  return badge;
 }
 
-function createActions(product) {
-  const actions = document.createElement("div");
-  actions.className = "row-actions";
-
-  const amountInput = document.createElement("input");
-  amountInput.type = "number";
-  amountInput.min = 1;
-  amountInput.value = 1;
-  amountInput.className = "input row-actions__amount";
-  amountInput.setAttribute("aria-label", `Amount for ${product.name}`);
-
-  actions.appendChild(amountInput);
-  actions.appendChild(createActionButton("Sell", "sell", "btn--ghost"));
-  actions.appendChild(createActionButton("Restock", "restock", "btn--ghost"));
-  actions.appendChild(createActionButton("Remove", "remove", "btn--danger"));
-  return actions;
+function createManageButton(product) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Manage";
+  button.className = "btn btn--ghost btn--sm";
+  button.setAttribute("aria-label", `Manage ${product.name}`);
+  return button;
 }
 
 function createRow(product) {
@@ -110,13 +111,8 @@ function createRow(product) {
   addCell(row, formatMoney(product.price * rate, currency), "table__number");
   addCell(row, product.expiryDate ?? "-");
 
-  const status = product.getStatus(lowStockLimit);
-  const badge = document.createElement("span");
-  badge.textContent = status;
-  badge.className = `badge badge--${status.toLowerCase().replaceAll(" ", "-")}`; // "Low Stock" -> "badge--low-stock"
-  addCell(row, "").appendChild(badge);
-
-  addCell(row, "").appendChild(createActions(product));
+  addCell(row, "").appendChild(createStatusBadge(product));
+  addCell(row, "").appendChild(createManageButton(product));
   return row;
 }
 
@@ -128,6 +124,28 @@ function renderProducts() {
 
   emptyInfo.hidden = products.length > 0;
   renderSummary();
+}
+
+function addDetail(label, value) {
+  const term = document.createElement("dt");
+  const detail = document.createElement("dd");
+  term.textContent = label;
+  detail.append(value); // A text or an element, like the status badge
+  productDetails.appendChild(term);
+  productDetails.appendChild(detail);
+}
+
+function renderDetails(product) {
+  productTitle.textContent = product.name;
+  productDetails.textContent = "";
+
+  addDetail("ID", product.id);
+  addDetail("Category", product.category);
+  addDetail("Price", formatMoney(product.price * rate, currency));
+  addDetail("Quantity", product.quantity);
+  addDetail("Stock value", formatMoney(product.getValue() * rate, currency));
+  if (product.expiryDate) addDetail("Expiry date", product.expiryDate);
+  addDetail("Status", createStatusBadge(product));
 }
 
 // API calls
@@ -221,10 +239,18 @@ function restockProduct(product, amount) {
 }
 
 function removeProduct(product) {
-  if (!confirm(`Remove ${product.name} from the inventory?`)) return;
-
   inventory.remove(product.id);
   showMessage(`${product.name} removed.`, "success");
+}
+
+// Returns "sell" or "restock"
+function getStockAction() {
+  return stockForm.elements.stockAction.value;
+}
+
+function updateStockForm() {
+  stockMessage.hidden = true;
+  stockSubmitBtn.textContent = getStockAction() === "sell" ? "Record sale" : "Restock";
 }
 
 // Popups
@@ -239,6 +265,18 @@ importBtn.addEventListener("click", () => {
   if (!importSubmitBtn.disabled) importMessage.hidden = true;
   importDialog.showModal();
 });
+
+function openProductDialog(product) {
+  selectedProduct = product;
+  renderDetails(product);
+
+  stockForm.reset();
+  // Nothing left to sell, so we start on restock
+  if (product.quantity === 0) stockForm.elements.stockAction.value = "restock";
+  updateStockForm();
+
+  productDialog.showModal();
+}
 
 document.querySelectorAll(".dialog__cancel").forEach((button) => {
   button.addEventListener("click", () => button.closest("dialog").close());
@@ -279,23 +317,47 @@ importForm.addEventListener("submit", (event) => {
 
 // Event delegation: the rows are created later, so we listen on the table body
 productBody.addEventListener("click", (event) => {
-  const action = event.target.dataset.action;
-  if (!action) return; // Not one of the buttons
+  if (event.target.tagName !== "BUTTON") return;
 
   const row = event.target.closest("tr");
-  const product = inventory.find(Number(row.dataset.id));
-  const amount = Number(row.querySelector("input").value);
+  openProductDialog(inventory.find(Number(row.dataset.id)));
+});
+
+stockToggle.addEventListener("change", updateStockForm);
+
+// Hide the old error when we type a new quantity
+amountInput.addEventListener("input", () => (stockMessage.hidden = true));
+
+stockForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!amountInput.value) {
+    setMessage(stockMessage, "Please enter a quantity.", "error");
+    return;
+  }
+
+  const amount = Number(amountInput.value);
 
   try {
-    if (action === "sell") sellProduct(product, amount);
-    else if (action === "restock") restockProduct(product, amount);
-    else if (action === "remove") removeProduct(product);
+    // sell() and restock() throw an error when the quantity is not valid
+    if (getStockAction() === "sell") sellProduct(selectedProduct, amount);
+    else restockProduct(selectedProduct, amount);
 
     saveProducts(inventory.getProducts());
     renderProducts();
+    productDialog.close();
   } catch (error) {
-    showMessage(error.message, "error");
+    setMessage(stockMessage, error.message, "error");
   }
+});
+
+removeBtn.addEventListener("click", () => {
+  if (!confirm(`Remove ${selectedProduct.name} from the inventory?`)) return;
+
+  removeProduct(selectedProduct);
+  saveProducts(inventory.getProducts());
+  renderProducts();
+  productDialog.close();
 });
 
 searchInput.addEventListener("input", renderProducts);

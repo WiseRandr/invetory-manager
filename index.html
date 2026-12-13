@@ -85,7 +85,7 @@
               <th class="table__number">Price</th>
               <th>Expiry</th>
               <th>Status</th>
-              <th>Actions</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -127,6 +127,36 @@
         <div class="dialog__actions dialog__wide">
           <button class="btn btn--ghost dialog__cancel" type="button">Cancel</button>
           <button class="btn btn--primary" type="submit">Add product</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="productDialog" aria-labelledby="productTitle">
+      <h2 id="productTitle"></h2>
+      <dl class="details" id="productDetails"></dl>
+
+      <form class="dialog__form" id="stockForm" novalidate>
+        <div class="toggle dialog__wide" id="stockToggle" role="radiogroup" aria-label="Action">
+          <label class="toggle__option">
+            <input type="radio" name="stockAction" value="sell" checked />
+            <span>Sell</span>
+          </label>
+          <label class="toggle__option">
+            <input type="radio" name="stockAction" value="restock" />
+            <span>Restock</span>
+          </label>
+        </div>
+        <div class="field dialog__wide">
+          <label class="field__label" for="amountInput">Quantity</label>
+          <input class="input" type="number" id="amountInput" placeholder="Enter a quantity" autofocus />
+        </div>
+        <div class="dialog__wide">
+          <p class="alert" id="stockMessage" role="alert" hidden></p>
+        </div>
+        <div class="dialog__actions dialog__wide">
+          <button class="btn btn--danger dialog__remove" id="removeBtn" type="button">Remove</button>
+          <button class="btn btn--ghost dialog__cancel" type="button">Cancel</button>
+          <button class="btn btn--primary" id="stockSubmitBtn" type="submit">Record sale</button>
         </div>
       </form>
     </dialog>

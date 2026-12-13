@@ -8,17 +8,19 @@ class Product {
   }
 
   sell(amount) {
-    Product.checkAmount(amount);
+    this.checkAmount(amount, "Sale");
 
     if (amount > this.quantity) {
-      throw new Error(`Only ${this.quantity} left for ${this.name}.`);
+      throw new Error(
+        `Insufficient quantity. Available quantity: ${this.quantity}.`,
+      );
     }
 
     this.quantity -= amount;
   }
 
   restock(amount) {
-    Product.checkAmount(amount);
+    this.checkAmount(amount, "Restock");
     this.quantity += amount;
   }
 
@@ -36,9 +38,13 @@ class Product {
     return `${this.name} (${this.quantity} in inventory)`;
   }
 
-  static checkAmount(amount) {
-    if (!Number.isInteger(amount) || amount <= 0) {
-      throw new Error("The amount must be a whole number greater than zero.");
+  checkAmount(amount, type) {
+    if (!Number.isInteger(amount)) {
+      throw new Error(`${type} quantity must be a whole number.`);
+    }
+
+    if (amount <= 0) {
+      throw new Error(`${type} quantity must be greater than zero.`);
     }
   }
 }

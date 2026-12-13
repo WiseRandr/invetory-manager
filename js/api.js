@@ -4,7 +4,6 @@ const ratesUrl = "https://api.frankfurter.dev/v1/latest";
 async function fetchJson(url) {
   const response = await fetch(url);
 
-  // fetch doesn't fail on a 404 or 500, so we check it ourselves
   if (!response.ok) {
     throw new Error(`Request failed with status ${response.status}`);
   }

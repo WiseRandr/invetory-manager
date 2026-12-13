@@ -149,17 +149,6 @@ main {
   text-align: right;
 }
 
-.row-actions {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.row-actions__amount {
-  width: 4rem;
-  min-height: 2rem;
-  padding: var(--space-1) var(--space-2);
-}
-
 .empty {
   padding: var(--space-6);
   color: var(--text-muted);
@@ -206,4 +195,65 @@ main {
   display: flex;
   justify-content: flex-end;
   gap: var(--space-3);
+}
+
+/* Keeps Remove away from the other buttons */
+.dialog__remove {
+  margin-right: auto;
+}
+
+/* Product details */
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+
+.details dt {
+  color: var(--text-muted);
+}
+
+.details dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Sell / Restock toggle */
+.toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--space-1);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+/* The radio is still there for the keyboard, we only show the text */
+.toggle__option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.toggle__option span {
+  display: block;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+
+.toggle__option input:checked + span {
+  background: var(--accent);
+  color: #fff;
+}
+
+.toggle__option input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }

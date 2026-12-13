@@ -19,7 +19,7 @@ An internet connection is needed to import products and change the currency. No 
 
 | Page         | Content                                                    |
 | ------------ | ---------------------------------------------------------- |
-| `index.html` | Inventory, with popups to add a product or import products |
+| `index.html` | Inventory, with popups to add, import and manage products  |
 | `sales.html` | Sales history                                              |
 
 ## Project structure
